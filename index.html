@@ -349,8 +349,9 @@ const vCota = p => Math.ceil(p.preco / nCotas(p));
 /* ---------- estado ---------- */
 const pronto = CONFIG.chavePix.trim() !== '';
 let car = {}, livre = 0, etapa = 'rev', cat = 'Todos', ordem = 'pad', ultimo = null;
-try { const s = JSON.parse(localStorage.getItem('mr-car') || '{}'); car = s.car || {}; livre = s.livre || 0; } catch {}
-const salva = () => { try { localStorage.setItem('mr-car', JSON.stringify({car, livre})); } catch {} };
+/* Carrinho é individual: fica só na aba de quem está usando e some ao fechar. Ninguém mais vê. */
+try { localStorage.removeItem('mr-car'); const s = JSON.parse(sessionStorage.getItem('mr-car') || '{}'); car = s.car || {}; livre = s.livre || 0; } catch {}
+const salva = () => { try { sessionStorage.setItem('mr-car', JSON.stringify({car, livre})); } catch {} };
 const linhas = () => {
   const ls = [];
   for (const [k,q] of Object.entries(car)){
@@ -438,7 +439,7 @@ function gaveta(){
         <div class="qtd">${l.k==='livre'?'':`<button data-menos="${l.k}" aria-label="Diminuir ${esc(l.nome)}">−</button><span>${l.q}</span>`}<button data-${l.k==='livre'?'rm':'mais'}="${l.k}" aria-label="${l.k==='livre'?'Remover':'Aumentar'} ${esc(l.nome)}">${l.k==='livre'?'✕':'+'}</button></div>
       </div>`).join('') : '<div class="vazio"><div style="font-size:42px">🎁</div><p>Seu carrinho está vazio.</p><button class="btn sec" id="verLista">Ver presentes</button></div>';
     f.innerHTML = ls.length ? `<div class="total"><span>Total</span><span class="preco">${brl(total())}</span></div>
-      <button class="btn" id="irPagar">Continuar para o PIX</button>` : '';
+      <button class="btn" id="irPagar">Continuar para o PIX</button><button class="link" id="limpar">Esvaziar carrinho</button>` : '';
   } else if (etapa === 'pag'){
     steps(1); $('gTitulo').textContent = 'Pagamento PIX';
     b.innerHTML = `
@@ -521,13 +522,14 @@ $('gaveta').addEventListener('click', async e => {
   if (t.dataset.mais){ car[t.dataset.mais]++; tudo(); }
   else if (t.dataset.menos){ if (--car[t.dataset.menos] <= 0) delete car[t.dataset.menos]; tudo(); }
   else if (t.dataset.rm){ livre = 0; tudo(); }
+  else if (t.id === 'limpar'){ car = {}; livre = 0; ultimo = null; tudo(); toast('Carrinho esvaziado'); }
   else if (t.id === 'verLista'){ fechar(); location.hash = '#presentes'; }
   else if (t.id === 'irPagar'){ etapa = 'pag'; gaveta(); }
   else if (t.id === 'voltar'){ guarda(); etapa = 'rev'; gaveta(); }
   else if (t.id === 'copiar'){ copiar(pix(total()), 'Código copiado! Agora cole no app do banco 🌸'); }
   else if (t.id === 'paguei'){ guarda(); ultimo = {...ultimo, linhas: linhas(), total: total()}; car = {}; livre = 0; etapa = 'fim'; tudo(); }
   else if (t.id === 'copMsg'){ copiar(mensagem(), 'Mensagem copiada!'); }
-  else if (t.id === 'novo'){ etapa = 'rev'; fechar(); location.hash = '#presentes'; }
+  else if (t.id === 'novo'){ ultimo = null; etapa = 'rev'; fechar(); location.hash = '#presentes'; }
 });
 $('share').addEventListener('click', async () => {
   const url = location.href.split('#')[0];
