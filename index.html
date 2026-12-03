@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lista da Maria Rosa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: carinhoso e festivo, mas com a clareza de uma loja de verdade
+   IDEA: a vitrine de uma lojinha de presentes de bebê — cada presente é um produto com preço
+   PICTURE: faixa com bolo e vela "1" entre rosas; depois a vitrine de presentes ilustrados
+   COLOUR and TYPE: rosa (Maria Rosa) dominante, verde-folha de apoio, amarelo-sol de destaque; Fredoka + Nunito
+   LAYOUT: cabeçalho de loja com carrinho, vitrine em grade, carrinho lateral que vira checkout PIX */
+:root{color-scheme:light dark;--bg:light-dark(#fff6f7,#241519);--card:light-dark(#ffffff,#33202a);--ink:light-dark(#3a1d29,#fbe8ee);--soft:light-dark(#8b5a6c,#d7b0bf);--rosa:light-dark(#e2557f,#ff7fa3);--rosa2:light-dark(#ffd9e3,#4d2735);--folha:#6fb38f;--sol:#ffc23d;--line:light-dark(#f4d3dc,#563543)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;line-height:1.05;text-wrap:balance;margin:0}
+button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--sol);outline-offset:2px}
+.preco{white-space:nowrap;font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.aviso{background:var(--sol);color:#3a1d29;text-align:center;padding:9px 16px;font-size:14px;font-weight:800}
+.topo{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px max(5vw,16px);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.marca{font-family:Fredoka,sans-serif;font-weight:700;font-size:20px;color:var(--rosa)}
+.carBtn{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:0;background:var(--rosa);color:#fff;font-weight:800;cursor:pointer}
+.carBtn .n{background:#fff;color:var(--rosa);border-radius:999px;min-width:24px;height:24px;display:grid;place-items:center;font-size:13px}
+</style>
+<div class="aviso" id="aviso" hidden>Modo de exemplo: falta configurar a chave PIX da mamãe para os pagamentos funcionarem.</div>
+<nav class="topo">
+  <span class="marca">Lojinha da Maria Rosa</span>
+  <button class="carBtn" id="abrir" aria-label="Abrir carrinho">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.5 11h-11z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+    <span class="preco" id="topTotal">R$ 0,00</span><span class="n" id="topN">0</span>
+  </button>
+</nav>
+
+<style>
+.hero{background:var(--rosa2);padding:clamp(24px,4vw,48px) max(5vw,16px);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(16px,4vw,48px);align-items:center}
+.hero>div{max-width:560px;justify-self:end}
+.hero h1{font-size:clamp(36px,6vw,52px);font-weight:700}
+.hero h1 span{display:block;font-size:.55em;font-weight:600;color:var(--soft);margin-bottom:8px}
+.hero p{margin:14px 0 0;max-width:52ch}
+.hero .quando{font-weight:800;color:var(--rosa)}
+.cena{width:100%;max-width:440px;aspect-ratio:44/34}
+.balao{animation:sobe 5s ease-in-out infinite alternate}.balao.b2{animation-delay:-2.5s}
+@keyframes sobe{to{transform:translateY(-8px)}}
+@media(max-width:700px){.hero{grid-template-columns:1fr;text-align:center}.hero>div{justify-self:center}.cena{margin:0 auto;grid-row:1;max-width:320px}.hero p{margin-inline:auto}}
+</style>
+<header class="hero">
+  <div>
+    <h1><span>Lista de presentes</span><b id="titulo">Maria Rosa faz 1 aninho!</b></h1>
+    <p class="quando" id="quando"></p>
+    <p id="msg"></p>
+  </div>
+  <svg class="cena" viewBox="0 0 440 340" role="img" aria-label="Bolo de aniversário com vela 1, rosas e balões">
+    <defs>
+      <radialGradient id="luz"><stop offset="0" stop-color="#fff6c8"/><stop offset=".5" stop-color="#ffc23d" stop-opacity=".45"/><stop offset="1" stop-color="#ffc23d" stop-opacity="0"/></radialGradient>
+      <linearGradient id="massa" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#fff8f2"/><stop offset="1" stop-color="#f5d9cb"/></linearGradient>
+      <g id="rosa"><circle r="20" fill="#e2557f"/><path d="M-10 -4 a11 11 0 0 1 20 0 a8 8 0 0 1 -14 6" fill="none" stroke="#b93a61" stroke-width="3" stroke-linecap="round"/><path d="M-4 2 a5 5 0 0 1 8 0" fill="none" stroke="#b93a61" stroke-width="3" stroke-linecap="round"/><path d="M-18 14 q-14 4 -18 16 q14 2 22 -10z" fill="#6fb38f"/></g>
+    </defs>
+    <g class="balao"><path d="M60 140 q6 50 -4 120" stroke="#c99aab" stroke-width="2" fill="none"/><ellipse cx="60" cy="104" rx="32" ry="38" fill="#ff9fb8"/><ellipse cx="49" cy="90" rx="8" ry="12" fill="#fff" opacity=".5"/></g>
+    <g class="balao b2"><path d="M384 130 q-6 60 4 130" stroke="#c99aab" stroke-width="2" fill="none"/><ellipse cx="384" cy="94" rx="30" ry="36" fill="#ffc23d"/><ellipse cx="374" cy="80" rx="7" ry="11" fill="#fff" opacity=".5"/></g>
+    <ellipse cx="220" cy="318" rx="160" ry="12" fill="#000" opacity=".08"/>
+    <ellipse cx="220" cy="306" rx="146" ry="16" fill="#f0dcd2"/>
+    <rect x="104" y="214" width="232" height="90" rx="16" fill="url(#massa)"/>
+    <path d="M104 232 q19 24 38 0 q19 24 38 0 q19 24 38 0 q19 24 38 0 q19 24 38 0 q19 24 42 0 v-4 a16 16 0 0 0 -16 -16 h-200 a16 16 0 0 0 -16 16z" fill="#ff8fae"/>
+    <g fill="#ffc23d"><circle cx="140" cy="276" r="4"/><circle cx="180" cy="286" r="4"/><circle cx="220" cy="274" r="4"/><circle cx="260" cy="286" r="4"/><circle cx="300" cy="276" r="4"/></g>
+    <use href="#rosa" x="122" y="300"/><use href="#rosa" x="318" y="298" transform="scale(-1 1) translate(-636 0)"/>
+    <circle cx="220" cy="96" r="36" fill="url(#luz)"/>
+    <path d="M220 86 c-10 11 -10 20 0 24 c10 -4 10 -13 0 -24z" fill="#ff9a2e"/><path d="M220 97 c-4 5 -4 9 0 11 c4 -2 4 -6 0 -11z" fill="#fff1b0"/>
+    <path d="M208 130 l16 -11 h11 v95 h-15 v-71 l-9 6z" fill="#6fb38f"/><path d="M224 119 h11 v95 h-4 v-91z" fill="#4f9673"/>
+  </svg>
+</header>
+
+<style>
+.vitrine{padding:clamp(28px,4vw,56px) max(5vw,16px);max-width:1240px;margin:0 auto}
+.vitrine h2{font-size:32px;font-weight:600}
+.vitrine .sub{color:var(--soft);margin:6px 0 22px}
+.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:18px}
+.prod{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+.prod .img{aspect-ratio:4/3;display:grid;place-items:center}
+.prod .img svg{width:58%;height:auto}
+.prod .corpo{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.prod h3{font-size:19px;font-weight:600}
+.prod p{margin:0;color:var(--soft);font-size:14px;flex:1}
+.prod .linha{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:8px}
+.prod .preco{font-weight:800;font-size:19px}
+.add{min-height:44px;padding:0 16px;border-radius:12px;border:2px solid var(--rosa);background:transparent;color:var(--rosa);font-weight:800;cursor:pointer;white-space:nowrap}
+.add.no{background:var(--rosa);color:#fff}
+.livre{background:var(--rosa2)}
+.livre .campo{display:flex;align-items:center;gap:6px;font-weight:800}
+.livre input{width:100%;min-height:44px;font-size:16px;border:2px solid var(--line);border-radius:12px;padding:0 10px;background:var(--card)}
+.nota{font-size:13px;color:var(--soft);margin-top:18px}
+</style>
+<main class="vitrine">
+  <h2>Escolha um presente</h2>
+  <p class="sub">Coloque no carrinho e pague com PIX — o valor vai direto para a mamãe da Maria Rosa comprar o presente.</p>
+  <div class="grade" id="grade"></div>
+  <p class="nota">Presentes e valores sugeridos — dá para trocar à vontade.</p>
+</main>
+
+<style>
+.fundo{position:fixed;inset:0;background:rgba(40,10,20,.45);z-index:9;opacity:0;pointer-events:none;transition:opacity .2s}
+.fundo.on{opacity:1;pointer-events:auto}
+.gaveta{position:fixed;top:0;right:0;bottom:0;width:min(100%,440px);background:var(--card);z-index:10;transform:translateX(100%);transition:transform .25s ease;display:flex;flex-direction:column;box-shadow:-20px 0 40px -20px rgba(0,0,0,.3)}
+.gaveta.on{transform:none}
+.gHead{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid var(--line)}
+.gHead h2{font-size:24px;font-weight:600}
+.x{width:44px;height:44px;border-radius:12px;border:0;background:var(--rosa2);cursor:pointer;font-size:20px}
+.gBody{flex:1;overflow:auto;padding:16px 20px}
+.item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.item b{font-weight:800}
+.qtd{display:flex;align-items:center;gap:6px}
+.qtd button{width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:transparent;cursor:pointer;font-weight:800}
+.vazio{color:var(--soft);text-align:center;padding:40px 0}
+.gFoot{padding:16px 20px;border-top:1px solid var(--line);display:grid;gap:12px}
+.total{display:flex;justify-content:space-between;font-family:Fredoka,sans-serif;font-size:24px;font-weight:600}
+.btn{min-height:50px;border-radius:14px;border:0;background:var(--rosa);color:#fff;font-weight:800;font-size:17px;cursor:pointer}
+.btn.alt{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+label.f{display:grid;gap:4px;font-weight:700;font-size:14px;margin-bottom:12px}
+label.f input,label.f textarea{font-size:16px;border:2px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--bg);font-weight:400}
+.qrbox{margin:8px auto;width:min(100%,230px);aspect-ratio:1;background:#fff;border-radius:16px;padding:12px;display:grid;place-items:center}
+.qrbox svg{width:100%;height:100%}
+.qrbox .v{color:#8b5a6c;font-size:14px;text-align:center}
+.dados{font-size:14px;display:grid;gap:4px;margin:10px 0}
+.dados code{background:var(--rosa2);padding:2px 6px;border-radius:6px;overflow-wrap:anywhere}
+.ok{min-height:22px;text-align:center;color:var(--rosa);font-weight:800;font-size:14px;margin:0}
+.passos{color:var(--soft);font-size:14px;padding-left:20px;margin:8px 0 0}
+.zap{text-align:center;display:block;color:var(--rosa);font-weight:800}
+</style>
+<div class="fundo" id="fundo"></div>
+<aside class="gaveta" id="gaveta" aria-label="Carrinho" aria-hidden="true">
+  <div class="gHead"><h2 id="gTitulo">Seu carrinho</h2><button class="x" id="fechar" aria-label="Fechar">✕</button></div>
+  <div class="gBody" id="gBody"></div>
+  <div class="gFoot" id="gFoot"></div>
+</aside>
+
+<style>
+footer{text-align:center;color:var(--soft);padding:8px 16px 40px;font-size:14px}
+</style>
+<footer id="rodape">Feito com carinho para o primeiro aniversário da Maria Rosa.</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script>
+{
+/* ================= CONFIGURE AQUI ================= */
+const CONFIG = {
+  bebe: "Maria Rosa",
+  quando: "",                 // ex.: "Sábado, 20 de dezembro · 15h" (vazio = escondido)
+  mensagem: "Escolha um mimo da lista e ele vira presente de verdade: o pagamento cai direto para a mamãe, que compra tudinho para a Maria Rosa.",
+  chavePix: "",               // chave PIX da mãe: CPF, e-mail, telefone (+55...) ou aleatória
+  recebedor: "Thays",         // nome da mãe como aparece no banco
+  cidade: "Rio de Janeiro",
+  whatsapp: ""                // opcional, ex.: 5521999999999
+};
+const PRODUTOS = [
+  {id:"fralda",  nome:"Pacotão de fraldas",      desc:"Porque elas acabam rapidinho.",         preco:90,  cor:"#dcefff", ic:"fralda"},
+  {id:"sapato",  nome:"Primeiro sapatinho",      desc:"Para os primeiros passos.",             preco:120, cor:"#ffe3ea", ic:"sapato"},
+  {id:"vestido", nome:"Vestidinho de festa",     desc:"Para arrasar no parabéns.",             preco:150, cor:"#fff0c9", ic:"vestido"},
+  {id:"livro",   nome:"Livrinho de pano",        desc:"Primeiras histórias para morder.",      preco:60,  cor:"#e3f3ea", ic:"livro"},
+  {id:"urso",    nome:"Ursinho de pelúcia",      desc:"Companheiro de soneca.",                preco:85,  cor:"#f5e6da", ic:"urso"},
+  {id:"banho",   nome:"Kit hora do banho",       desc:"Patinhos, toalha e xampu sem lágrimas.",preco:95,  cor:"#dcf4f6", ic:"pato"},
+  {id:"encaixe", nome:"Brinquedo de encaixe",    desc:"Cores e formas para aprender brincando.",preco:75, cor:"#efe6ff", ic:"blocos"},
+  {id:"natacao", nome:"Um mês de natação",       desc:"Aulinhas na piscina com a mamãe.",      preco:200, cor:"#d9ecff", ic:"onda"},
+  {id:"passeio", nome:"Passeio no zoológico",    desc:"Um dia em família vendo os bichinhos.", preco:130, cor:"#e8f5d9", ic:"girafa"},
+  {id:"poupanca",nome:"Cota no cofrinho",        desc:"Para o futuro da Maria Rosa.",          preco:50,  cor:"#fff3d1", ic:"cofre"}
+];
+/* ================================================== */
+
+const IC = {
+  fralda:'<path d="M10 22h60v10c0 20-14 34-30 34S10 52 10 32z" fill="#fff" stroke="#6aa7d8" stroke-width="4"/><path d="M10 22h60v8H10z" fill="#8cc4ef"/><circle cx="22" cy="26" r="3" fill="#fff"/><circle cx="58" cy="26" r="3" fill="#fff"/>',
+  sapato:'<path d="M14 30c0-8 8-12 16-12s12 8 12 16c8 0 26 4 26 16v6H14z" fill="#e2557f"/><path d="M14 52h54v8H14z" fill="#b93a61"/><circle cx="32" cy="30" r="4" fill="#fff"/>',
+  vestido:'<path d="M30 12h20l-3 14 21 38H12l21-38z" fill="#ffc23d"/><path d="M33 26h14" stroke="#e8a720" stroke-width="4"/><circle cx="40" cy="44" r="3" fill="#fff"/><circle cx="30" cy="54" r="3" fill="#fff"/><circle cx="50" cy="54" r="3" fill="#fff"/>',
+  livro:'<path d="M40 20c-8-6-20-6-28-2v44c8-4 20-4 28 2z" fill="#6fb38f"/><path d="M40 20c8-6 20-6 28-2v44c-8-4-20-4-28 2z" fill="#8fcca9"/><circle cx="26" cy="38" r="6" fill="#ffc23d"/>',
+  urso:'<circle cx="22" cy="22" r="10" fill="#b98a66"/><circle cx="58" cy="22" r="10" fill="#b98a66"/><circle cx="40" cy="42" r="26" fill="#c99a74"/><ellipse cx="40" cy="50" rx="11" ry="8" fill="#f1d9c2"/><circle cx="31" cy="38" r="3" fill="#3a1d29"/><circle cx="49" cy="38" r="3" fill="#3a1d29"/><circle cx="40" cy="47" r="3" fill="#3a1d29"/>',
+  pato:'<ellipse cx="38" cy="52" rx="26" ry="14" fill="#ffc23d"/><circle cx="52" cy="30" r="13" fill="#ffc23d"/><path d="M63 30l12 3-12 4z" fill="#ff8a3d"/><circle cx="55" cy="27" r="2.5" fill="#3a1d29"/><path d="M24 48q10 8 22 0" stroke="#e8a720" stroke-width="3" fill="none"/>',
+  blocos:'<rect x="12" y="40" width="24" height="24" rx="4" fill="#e2557f"/><rect x="40" y="40" width="24" height="24" rx="4" fill="#6fb38f"/><rect x="26" y="14" width="24" height="24" rx="4" fill="#8c6cf0"/><circle cx="24" cy="52" r="5" fill="#fff" opacity=".6"/>',
+  onda:'<path d="M8 40q8-10 16 0t16 0 16 0 16 0" stroke="#4d9be0" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M8 56q8-10 16 0t16 0 16 0 16 0" stroke="#8cc4ef" stroke-width="6" fill="none" stroke-linecap="round"/><circle cx="40" cy="22" r="9" fill="#ffc23d"/>',
+  girafa:'<path d="M30 66V36l10-22h10l-4 12 4 4v36" fill="#ffc23d"/><circle cx="38" cy="44" r="3" fill="#c98a2a"/><circle cx="44" cy="56" r="3" fill="#c98a2a"/><circle cx="36" cy="58" r="2.5" fill="#c98a2a"/><circle cx="45" cy="18" r="2" fill="#3a1d29"/><path d="M41 12v-5M47 12v-5" stroke="#c98a2a" stroke-width="3"/>',
+  cofre:'<ellipse cx="40" cy="44" rx="28" ry="20" fill="#ff9fb8"/><circle cx="62" cy="40" r="8" fill="#ffb3c7"/><rect x="24" y="60" width="8" height="8" rx="2" fill="#e2557f"/><rect x="48" y="60" width="8" height="8" rx="2" fill="#e2557f"/><rect x="32" y="26" width="16" height="4" rx="2" fill="#b93a61"/><circle cx="54" cy="38" r="2.5" fill="#3a1d29"/><circle cx="40" cy="14" r="8" fill="#ffc23d"/>',
+  livre:'<path d="M14 34h52v32H14z" fill="#e2557f"/><path d="M10 24h60v12H10z" fill="#ff8fae"/><path d="M36 24h8v42h-8z" fill="#ffc23d"/><path d="M40 24c-6-12-20-12-18-2 2 6 18 2 18 2zm0 0c6-12 20-12 18-2-2 6-18 2-18 2z" fill="#ffc23d"/>'
+};
+
+const $ = id => document.getElementById(id);
+const brl = v => v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const limpa = s => s.normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^A-Za-z0-9 ]/g,'').toUpperCase();
+const campo = (id,v) => id + String(v.length).padStart(2,'0') + v;
+function crc16(s){let c=0xFFFF;for(let i=0;i<s.length;i++){c^=s.charCodeAt(i)<<8;for(let j=0;j<8;j++)c=(c&0x8000)?((c<<1)^0x1021)&0xFFFF:(c<<1)&0xFFFF}return c.toString(16).toUpperCase().padStart(4,'0')}
+function pix(valor){
+  let p = campo('00','01') + campo('26', campo('00','br.gov.bcb.pix') + campo('01', CONFIG.chavePix.trim()))
+    + campo('52','0000') + campo('53','986') + campo('54', valor.toFixed(2)) + campo('58','BR')
+    + campo('59', limpa(CONFIG.recebedor).slice(0,25) || 'RECEBEDOR')
+    + campo('60', limpa(CONFIG.cidade).slice(0,15) || 'BRASIL')
+    + campo('62', campo('05','***')) + '6304';
+  return p + crc16(p);
+}
+
+const pronto = CONFIG.chavePix.trim() !== '';
+$('aviso').hidden = pronto;
+$('titulo').textContent = `${CONFIG.bebe} faz 1 aninho!`;
+$('quando').textContent = CONFIG.quando; $('quando').hidden = !CONFIG.quando;
+$('msg').textContent = CONFIG.mensagem;
+
+const carrinho = {};      // id -> qtd   |  livre: valor em reais
+let livre = 0, etapa = 'carrinho';
+const svg = k => `<svg viewBox="0 0 80 80" aria-hidden="true">${IC[k]}</svg>`;
+const total = () => PRODUTOS.reduce((t,p) => t + (carrinho[p.id]||0)*p.preco, 0) + livre;
+const qtdItens = () => Object.values(carrinho).reduce((a,b)=>a+b,0) + (livre>0?1:0);
+
+function vitrine(){
+  $('grade').innerHTML = PRODUTOS.map(p => `
+    <article class="prod">
+      <div class="img" style="background:${p.cor}">${svg(p.ic)}</div>
+      <div class="corpo"><h3>${esc(p.nome)}</h3><p>${esc(p.desc)}</p>
+        <div class="linha"><span class="preco">${brl(p.preco)}</span>
+        <button class="add${carrinho[p.id]?' no':''}" data-id="${p.id}">${carrinho[p.id]?`No carrinho (${carrinho[p.id]})`:'Presentear'}</button></div>
+      </div>
+    </article>`).join('') + `
+    <article class="prod livre">
+      <div class="img" style="background:#ffe3ea">${svg('livre')}</div>
+      <div class="corpo"><h3>Valor livre</h3><p>Prefere escolher o valor? Fica à vontade.</p>
+        <div class="linha"><label class="campo">R$ <input id="livreIn" inputmode="decimal" placeholder="0,00" aria-label="Valor livre em reais" value="${livre?String(livre).replace('.',','):''}"></label>
+        <button class="add${livre?' no':''}" data-id="livre">${livre?'Atualizar':'Presentear'}</button></div>
+      </div>
+    </article>`;
+}
+
+function topo(){
+  $('topTotal').textContent = brl(total());
+  $('topN').textContent = qtdItens();
+}
+
+function linhas(){
+  const ls = PRODUTOS.filter(p => carrinho[p.id]).map(p => ({id:p.id, nome:p.nome, q:carrinho[p.id], v:p.preco*carrinho[p.id]}));
+  if (livre>0) ls.push({id:'livre', nome:'Valor livre', q:1, v:livre});
+  return ls;
+}
+
+function gaveta(){
+  const ls = linhas(), body = $('gBody'), foot = $('gFoot');
+  if (etapa === 'carrinho'){
+    $('gTitulo').textContent = 'Seu carrinho';
+    body.innerHTML = ls.length ? ls.map(l => `
+      <div class="item"><b>${esc(l.nome)}</b><span class="preco">${brl(l.v)}</span>
+        ${l.id==='livre' ? `<button class="add" style="min-height:36px;padding:0 10px" data-rm="livre">Remover</button>` :
+        `<div class="qtd"><button data-menos="${l.id}" aria-label="Diminuir">−</button><span>${l.q}</span><button data-mais="${l.id}" aria-label="Aumentar">+</button></div>`}
+      </div>`).join('') : '<p class="vazio">Seu carrinho está vazio.<br>Escolha um presente na vitrine 🎁</p>';
+    foot.innerHTML = `<div class="total"><span>Total</span><span class="preco">${brl(total())}</span></div>
+      <button class="btn" id="irPagar" ${ls.length?'':'disabled'}>Pagar com PIX</button>`;
+  } else {
+    $('gTitulo').textContent = 'Pagamento PIX';
+    body.innerHTML = `
+      <div class="total"><span>Total</span><span class="preco">${brl(total())}</span></div>
+      <div class="qrbox" id="qr"></div>
+      <div class="dados" id="dados"></div>
+      <ol class="passos"><li>Abra o app do seu banco e vá em PIX.</li><li>Escaneie o QR code ou use o “copia e cola”.</li><li>Confira o nome da mamãe e confirme.</li></ol>
+      <label class="f" style="margin-top:16px">Seu nome<input id="quem" autocomplete="name" placeholder="Para a mamãe saber quem mandou"></label>
+      <label class="f">Recadinho para a Maria Rosa<textarea id="recado" rows="3" placeholder="Opcional"></textarea></label>
+      <a class="zap" id="zap" hidden target="_blank" rel="noopener">Avisar a mamãe pelo WhatsApp</a>`;
+    foot.innerHTML = `<button class="btn" id="copiar" ${pronto?'':'disabled'}>Copiar PIX copia e cola</button>
+      <p class="ok" id="ok" role="status" aria-live="polite"></p>
+      <button class="btn alt" id="voltar">Voltar ao carrinho</button>`;
+    if (pronto){
+      const q = qrcode(0,'M'); q.addData(pix(total())); q.make();
+      $('qr').innerHTML = q.createSvgTag({cellSize:4, margin:0, scalable:true});
+      const d = $('dados');
+      for (const [r,v] of [['Recebedora', CONFIG.recebedor], ['Chave PIX', CONFIG.chavePix.trim()]]) if (v){
+        const el = document.createElement('div'); el.append(r + ': '); const c = document.createElement('code'); c.textContent = v; el.append(c); d.append(el);
+      }
+    } else $('qr').innerHTML = '<span class="v">A chave PIX da mamãe ainda não foi configurada.</span>';
+    if (CONFIG.whatsapp){ $('zap').hidden = false; zap(); }
+  }
+}
+
+function zap(){
+  const nome = ($('quem')?.value || '').trim(), rec = ($('recado')?.value || '').trim();
+  const lista = linhas().map(l => `• ${l.nome}${l.q>1?` (x${l.q})`:''} — ${brl(l.v)}`).join('\n');
+  const txt = `Oi! ${nome?`Aqui é ${nome}. `:''}Mandei pelo PIX um presente para a ${CONFIG.bebe} 🎉\n${lista}\nTotal: ${brl(total())}${rec?`\n\nRecado: ${rec}`:''}`;
+  $('zap').href = `https://wa.me/${CONFIG.whatsapp.replace(/\D/g,'')}?text=${encodeURIComponent(txt)}`;
+}
+
+function abrir(){ $('gaveta').classList.add('on'); $('fundo').classList.add('on'); $('gaveta').setAttribute('aria-hidden','false'); gaveta(); $('fechar').focus(); }
+function fechar(){ $('gaveta').classList.remove('on'); $('fundo').classList.remove('on'); $('gaveta').setAttribute('aria-hidden','true'); etapa = 'carrinho'; }
+function tudo(){ vitrine(); topo(); if ($('gaveta').classList.contains('on')) gaveta(); }
+
+$('grade').addEventListener('click', e => {
+  const b = e.target.closest('.add'); if (!b) return;
+  if (b.dataset.id === 'livre'){
+    const v = parseFloat(($('livreIn').value||'').replace(/\./g,'').replace(',','.'));
+    livre = isFinite(v) && v > 0 ? Math.round(v*100)/100 : 0;
+    if (!livre){ $('livreIn').focus(); return; }
+  } else carrinho[b.dataset.id] = (carrinho[b.dataset.id]||0) + (carrinho[b.dataset.id] ? 0 : 1);
+  tudo(); abrir();
+});
+$('abrir').addEventListener('click', abrir);
+$('fechar').addEventListener('click', fechar);
+$('fundo').addEventListener('click', fechar);
+document.addEventListener('keydown', e => { if (e.key === 'Escape') fechar(); });
+$('gaveta').addEventListener('input', e => { if (CONFIG.whatsapp && (e.target.id==='quem'||e.target.id==='recado')) zap(); });
+$('gaveta').addEventListener('click', async e => {
+  const t = e.target;
+  if (t.dataset.mais){ carrinho[t.dataset.mais]++; tudo(); }
+  else if (t.dataset.menos){ if (--carrinho[t.dataset.menos] <= 0) delete carrinho[t.dataset.menos]; tudo(); }
+  else if (t.dataset.rm){ livre = 0; tudo(); }
+  else if (t.id === 'irPagar'){ etapa = 'pagar'; gaveta(); }
+  else if (t.id === 'voltar'){ etapa = 'carrinho'; gaveta(); }
+  else if (t.id === 'copiar'){
+    try { await navigator.clipboard.writeText(pix(total())); $('ok').textContent = 'Código copiado! Cole no app do banco 💖'; }
+    catch { $('ok').textContent = 'Não deu para copiar — use o QR code ou a chave acima.'; }
+  }
+});
+
+tudo();
+}
+</script>
+</body>
+</html>
