@@ -90,6 +90,7 @@ button,input,textarea{font:inherit;color:inherit}
 .prod .corpo{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
 .prod h3{font-size:19px;font-weight:600}
 .prod p{margin:0;color:var(--soft);font-size:14px;flex:1}
+.prod .ref{font-size:13px;color:var(--soft)}
 .prod .linha{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:8px}
 .prod .preco{font-weight:800;font-size:19px}
 .add{min-height:44px;padding:0 16px;border-radius:12px;border:2px solid var(--rosa);background:transparent;color:var(--rosa);font-weight:800;cursor:pointer;white-space:nowrap}
@@ -103,7 +104,7 @@ button,input,textarea{font:inherit;color:inherit}
   <h2>Escolha um presente</h2>
   <p class="sub">Coloque no carrinho e pague com PIX — o valor vai direto para a mamãe da Maria Rosa comprar o presente.</p>
   <div class="grade" id="grade"></div>
-  <p class="nota">Presentes e valores sugeridos — dá para trocar à vontade.</p>
+  <p class="nota">Valores de referência pesquisados em lojas online (Magazine Luiza, Extra, Companhia das Letras e Zoom) em dezembro de 2026, arredondados. O dinheiro vai por PIX e a família compra o presente.</p>
 </main>
 
 <style>
@@ -156,26 +157,34 @@ const CONFIG = {
   bebe: "Maria Rosa",
   quando: "",                 // ex.: "Sábado, 20 de dezembro · 15h" (vazio = escondido)
   mensagem: "Escolha um mimo da lista e ele vira presente de verdade: o pagamento cai direto para a mamãe, que compra tudinho para a Maria Rosa.",
-  chavePix: "",               // chave PIX da mãe: CPF, e-mail, telefone (+55...) ou aleatória
-  recebedor: "Thays",         // nome da mãe como aparece no banco
-  cidade: "Rio de Janeiro",
+  chavePix: "+5527997209859",  // TESTE: chave do Luiz — trocar pela chave da Thays
+  recebedor: "Luiz Felipe Piccoli Cavalini", // TESTE — trocar pelo nome da Thays
+  cidade: "Alfredo Chaves",
   whatsapp: ""                // opcional, ex.: 5521999999999
 };
 const PRODUTOS = [
-  {id:"fralda",  nome:"Pacotão de fraldas",      desc:"Porque elas acabam rapidinho.",         preco:90,  cor:"#dcefff", ic:"fralda"},
-  {id:"sapato",  nome:"Primeiro sapatinho",      desc:"Para os primeiros passos.",             preco:120, cor:"#ffe3ea", ic:"sapato"},
-  {id:"vestido", nome:"Vestidinho de festa",     desc:"Para arrasar no parabéns.",             preco:150, cor:"#fff0c9", ic:"vestido"},
-  {id:"livro",   nome:"Livrinho de pano",        desc:"Primeiras histórias para morder.",      preco:60,  cor:"#e3f3ea", ic:"livro"},
-  {id:"urso",    nome:"Ursinho de pelúcia",      desc:"Companheiro de soneca.",                preco:85,  cor:"#f5e6da", ic:"urso"},
-  {id:"banho",   nome:"Kit hora do banho",       desc:"Patinhos, toalha e xampu sem lágrimas.",preco:95,  cor:"#dcf4f6", ic:"pato"},
-  {id:"encaixe", nome:"Brinquedo de encaixe",    desc:"Cores e formas para aprender brincando.",preco:75, cor:"#efe6ff", ic:"blocos"},
-  {id:"natacao", nome:"Um mês de natação",       desc:"Aulinhas na piscina com a mamãe.",      preco:200, cor:"#d9ecff", ic:"onda"},
-  {id:"passeio", nome:"Passeio no zoológico",    desc:"Um dia em família vendo os bichinhos.", preco:130, cor:"#e8f5d9", ic:"girafa"},
-  {id:"poupanca",nome:"Cota no cofrinho",        desc:"Para o futuro da Maria Rosa.",          preco:50,  cor:"#fff3d1", ic:"cofre"}
+  {id:"blocos",   nome:"Sacola com 80 blocos Mega Bloks", desc:"Blocos grandes para empilhar e montar, feitos para mãozinhas de 1 ano.", preco:90,  ref:"Magazine Luiza", cor:"#efe6ff", ic:"blocos"},
+  {id:"girafa",   nome:"Girafa com blocos Fisher-Price",  desc:"Encaixar, empilhar e chacoalhar: coordenação e cores.",            preco:125, ref:"Magazine Luiza", cor:"#fff0c9", ic:"girafa"},
+  {id:"cachorro", nome:"Cachorrinho Aprende Comigo",      desc:"Pelúcia interativa Fisher-Price com músicas, luzes e palavras.",   preco:340, ref:"Magazine Luiza", cor:"#ffe3ea", ic:"cachorro"},
+  {id:"mesa",     nome:"Mesa didática Play Time",         desc:"Mesinha de atividades Cotiplás para brincar em pé.",               preco:130, ref:"Magazine Luiza", cor:"#ffe0d6", ic:"mesa"},
+  {id:"andador",  nome:"Andador de empurrar musical",     desc:"Apoio firme para os primeiros passos, com painel de atividades.",  preco:140, ref:"Magazine Luiza", cor:"#dcefff", ic:"andador"},
+  {id:"bike",     nome:"Bicicleta de equilíbrio 4 rodas", desc:"Sem pedal, para treinar equilíbrio a partir de 1 ano.",            preco:120, ref:"Extra",          cor:"#e3f3ea", ic:"bike"},
+  {id:"telefone", nome:"Telefone Feliz Fisher-Price",     desc:"O clássico de puxar, com disco que gira e faz barulhinho.",       preco:110, ref:"Magazine Luiza", cor:"#ffe3ea", ic:"telefone"},
+  {id:"livros",   nome:"A grande caixa de livrinhos do bebê", desc:"Nove livrinhos da Companhia das Letrinhas para ler juntos.",  preco:90,  ref:"Companhia das Letras", cor:"#e3f3ea", ic:"livro"},
+  {id:"argolas",  nome:"Pirâmide de argolas Fisher-Price",desc:"Empilhar por tamanho e cor — um clássico que nunca sai de moda.",   preco:78,  ref:"Magazine Luiza", cor:"#fff0c9", ic:"argolas"},
+  {id:"martelo",  nome:"Bate-bate com martelinho",        desc:"Bater nas bolinhas treina força e coordenação olho-mão.",         preco:50,  ref:"Magazine Luiza", cor:"#dcf4f6", ic:"martelo"},
+  {id:"banho",    nome:"Livrinho de banho Buba",          desc:"Para a hora do banho virar hora da história.",                    preco:25,  ref:"Zoom",           cor:"#dcf4f6", ic:"pato"}
 ];
 /* ================================================== */
 
 const IC = {
+  cachorro:'<ellipse cx="18" cy="32" rx="9" ry="16" fill="#8b5a3c"/><ellipse cx="62" cy="32" rx="9" ry="16" fill="#8b5a3c"/><circle cx="40" cy="40" r="24" fill="#e9b97a"/><ellipse cx="40" cy="50" rx="12" ry="9" fill="#f7e1c0"/><circle cx="31" cy="36" r="3.5" fill="#3a1d29"/><circle cx="49" cy="36" r="3.5" fill="#3a1d29"/><ellipse cx="40" cy="46" rx="4" ry="3" fill="#3a1d29"/><path d="M28 66h24" stroke="#4d9be0" stroke-width="6" stroke-linecap="round"/>',
+  mesa:'<rect x="8" y="28" width="64" height="12" rx="4" fill="#e2557f"/><rect x="14" y="40" width="8" height="28" fill="#ffc23d"/><rect x="58" y="40" width="8" height="28" fill="#ffc23d"/><circle cx="24" cy="22" r="6" fill="#4d9be0"/><rect x="36" y="14" width="10" height="14" rx="2" fill="#6fb38f"/><path d="M56 26l6-12 6 12z" fill="#ffc23d"/>',
+  andador:'<path d="M20 16v40M60 16v40" stroke="#4d9be0" stroke-width="5" stroke-linecap="round"/><path d="M14 16h52" stroke="#e2557f" stroke-width="6" stroke-linecap="round"/><rect x="20" y="30" width="40" height="24" rx="6" fill="#ffc23d"/><circle cx="32" cy="42" r="5" fill="#e2557f"/><circle cx="48" cy="42" r="5" fill="#6fb38f"/><circle cx="20" cy="62" r="7" fill="#3a1d29"/><circle cx="60" cy="62" r="7" fill="#3a1d29"/>',
+  bike:'<circle cx="18" cy="56" r="10" fill="none" stroke="#3a1d29" stroke-width="5"/><circle cx="62" cy="56" r="10" fill="none" stroke="#3a1d29" stroke-width="5"/><path d="M18 56l20-18h18l6 18M38 38l-4-8h-8M56 38l2-16h8" stroke="#e2557f" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="26" y="26" width="14" height="6" rx="3" fill="#ffc23d"/>',
+  telefone:'<rect x="12" y="30" width="56" height="34" rx="10" fill="#e2557f"/><circle cx="40" cy="47" r="12" fill="#fff"/><circle cx="40" cy="47" r="4" fill="#ffc23d"/><path d="M16 28q24-20 48 0" stroke="#4d9be0" stroke-width="8" fill="none" stroke-linecap="round"/><circle cx="24" cy="70" r="5" fill="#3a1d29"/><circle cx="56" cy="70" r="5" fill="#3a1d29"/><circle cx="30" cy="18" r="3" fill="#3a1d29"/><circle cx="50" cy="18" r="3" fill="#3a1d29"/>',
+  argolas:'<path d="M40 8v58" stroke="#c98a2a" stroke-width="5"/><ellipse cx="40" cy="62" rx="28" ry="8" fill="#e2557f"/><ellipse cx="40" cy="50" rx="23" ry="7" fill="#ffc23d"/><ellipse cx="40" cy="39" rx="18" ry="6" fill="#6fb38f"/><ellipse cx="40" cy="29" rx="13" ry="5" fill="#4d9be0"/><circle cx="40" cy="16" r="8" fill="#8c6cf0"/>',
+  martelo:'<rect x="10" y="44" width="60" height="22" rx="6" fill="#4d9be0"/><circle cx="24" cy="44" r="7" fill="#e2557f"/><circle cx="40" cy="44" r="7" fill="#ffc23d"/><circle cx="56" cy="44" r="7" fill="#6fb38f"/><path d="M46 30L66 10" stroke="#c98a2a" stroke-width="5" stroke-linecap="round"/><rect x="38" y="20" width="22" height="12" rx="4" transform="rotate(45 49 26)" fill="#e2557f"/>',
   fralda:'<path d="M10 22h60v10c0 20-14 34-30 34S10 52 10 32z" fill="#fff" stroke="#6aa7d8" stroke-width="4"/><path d="M10 22h60v8H10z" fill="#8cc4ef"/><circle cx="22" cy="26" r="3" fill="#fff"/><circle cx="58" cy="26" r="3" fill="#fff"/>',
   sapato:'<path d="M14 30c0-8 8-12 16-12s12 8 12 16c8 0 26 4 26 16v6H14z" fill="#e2557f"/><path d="M14 52h54v8H14z" fill="#b93a61"/><circle cx="32" cy="30" r="4" fill="#fff"/>',
   vestido:'<path d="M30 12h20l-3 14 21 38H12l21-38z" fill="#ffc23d"/><path d="M33 26h14" stroke="#e8a720" stroke-width="4"/><circle cx="40" cy="44" r="3" fill="#fff"/><circle cx="30" cy="54" r="3" fill="#fff"/><circle cx="50" cy="54" r="3" fill="#fff"/>',
@@ -220,7 +229,7 @@ function vitrine(){
   $('grade').innerHTML = PRODUTOS.map(p => `
     <article class="prod">
       <div class="img" style="background:${p.cor}">${svg(p.ic)}</div>
-      <div class="corpo"><h3>${esc(p.nome)}</h3><p>${esc(p.desc)}</p>
+      <div class="corpo"><h3>${esc(p.nome)}</h3><p>${esc(p.desc)}</p><small class="ref">Referência: ${esc(p.ref)}</small>
         <div class="linha"><span class="preco">${brl(p.preco)}</span>
         <button class="add${carrinho[p.id]?' no':''}" data-id="${p.id}">${carrinho[p.id]?`No carrinho (${carrinho[p.id]})`:'Presentear'}</button></div>
       </div>
