@@ -3,19 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lista da Maria Rosa</title>
+<title>Jardim Encantado da Maria Rosa</title>
 <meta name="description" content="Lista de presentes do 1º aniversário da Maria Rosa — escolha um presente e pague por PIX.">
-<meta property="og:title" content="Maria Rosa faz 1 aninho! 🎂">
+<meta property="og:title" content="Jardim Encantado da Maria Rosa 🌸">
 <meta property="og:description" content="Escolha um presentinho da lista e pague por PIX em segundos.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Dancing+Script:wght@700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-/* VOICE: carinhoso e festivo, com a clareza e a confiança de um bom checkout
-   IDEA: a lista de presentes de festa infantil (iCasei / Magalu Chá de Bebê) — vitrine, cotas, PIX e agradecimento
-   PICTURE: bolo com vela "1" entre rosas no topo; depois a vitrine ilustrada, que é a parte que se usa
-   COLOUR and TYPE: rosa (Maria Rosa) dominante, verde-folha de apoio, amarelo-sol de destaque; Fredoka + Nunito
+/* VOICE: delicado e mágico (tema Jardim Encantado), com a clareza e a confiança de um bom checkout
+   IDEA: o convite-jardim de uma festa infantil + a lista de presentes (iCasei / Magalu) — vitrine, cotas, PIX e agradecimento
+   PICTURE: bolo com vela "1" num jardim ao entardecer — flores, cogumelos, borboletas e vaga-lumes
+   COLOUR and TYPE: lilás do céu, rosa das flores, verde-folha; Fredoka + Dancing Script no convite + Nunito
    LAYOUT: nav fixa com carrinho → hero → "como funciona" → filtros + vitrine → dúvidas; gaveta de checkout em 3 passos */
-:root{color-scheme:light dark;--bg:light-dark(#fff7f8,#221318);--card:light-dark(#fff,#31202a);--ink:light-dark(#3a1d29,#fbe8ee);--soft:light-dark(#7d5363,#d7b0bf);--rosa:light-dark(#d9466f,#ff7fa3);--rosa-ink:light-dark(#fff,#2a0f18);--rosa2:light-dark(#ffe1e9,#45232f);--folha:light-dark(#2f7d57,#7fd0a5);--sol:#ffc23d;--line:light-dark(#f2d2db,#543441);--sh:0 1px 2px rgba(90,30,50,.06),0 10px 30px -14px rgba(90,30,50,.28)}
+:root{color-scheme:light dark;--bg:light-dark(#fbf7fc,#1c1622);--card:light-dark(#fff,#2b2233);--ink:light-dark(#35203f,#f6ecfb);--soft:light-dark(#76607f,#c9b6d3);--rosa:light-dark(#d6487a,#ff86ad);--rosa-ink:light-dark(#fff,#2a0f18);--rosa2:light-dark(#f3e9fb,#302440);--lilas:light-dark(#8e6bd1,#bba2f0);--folha:light-dark(#2f7d57,#86d4a9);--sol:#ffc94a;--line:light-dark(#eadcf1,#4a3a55);--sh:0 1px 2px rgba(70,30,90,.06),0 10px 30px -14px rgba(70,30,90,.28)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:76px}
@@ -54,7 +54,7 @@ button{cursor:pointer}
 <div class="aviso" id="aviso" hidden>Modo de exemplo: falta configurar a chave PIX para os pagamentos funcionarem.</div>
 <nav class="nav" aria-label="Principal">
   <div class="wrap">
-    <a class="marca" href="#topo">Lista da Maria Rosa</a>
+    <a class="marca" href="#topo">🌸 Maria Rosa</a>
     <div class="links"><a href="#como">Como funciona</a><a href="#presentes">Presentes</a><a href="#duvidas">Dúvidas</a></div>
     <button class="carBtn" id="abrir" aria-label="Abrir carrinho">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.5 11h-11z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
@@ -64,10 +64,12 @@ button{cursor:pointer}
 </nav>
 
 <style>
-.hero{background:var(--rosa2);overflow:hidden}
+.hero{position:relative;background:linear-gradient(180deg,light-dark(#efe3fb,#2a1f3d) 0%,light-dark(#fbe6f0,#3a2440) 70%,light-dark(#fdf0f4,#2b1d30) 100%);overflow:hidden}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:28px;background:var(--bg);-webkit-mask:radial-gradient(14px 16px at 14px 0,#0000 98%,#000) -14px 0/28px 100% repeat-x;mask:radial-gradient(14px 16px at 14px 0,#0000 98%,#000) -14px 0/28px 100% repeat-x}
+.script{font-family:'Dancing Script',cursive;font-size:clamp(26px,3.4vw,34px);color:var(--lilas);display:block;margin-top:12px}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(16px,4vw,56px);align-items:center;padding-block:clamp(28px,5vw,64px)}
-.kicker{display:inline-block;font-weight:800;color:var(--rosa);background:var(--card);padding:6px 12px;border-radius:999px;font-size:14px}
-.hero h1{font-size:clamp(38px,6vw,56px);font-weight:700;margin:14px 0 0}
+.kicker{display:inline-block;font-weight:800;color:var(--lilas);background:var(--card);padding:6px 12px;border-radius:999px;font-size:14px}
+.hero h1{font-size:clamp(38px,6vw,56px);font-weight:700;margin:4px 0 0}
 .hero .msg{margin:14px 0 0;max-width:50ch;font-size:17px}
 .festa{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
 .festa span{background:var(--card);border-radius:12px;padding:8px 12px;font-weight:700;font-size:15px}
@@ -77,40 +79,56 @@ button{cursor:pointer}
 .cd small{color:var(--soft);font-size:13px}
 .ctas{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
 .cena{width:100%;max-width:460px;justify-self:center;aspect-ratio:44/34}
-.balao{animation:sobe 5s ease-in-out infinite alternate}.balao.b2{animation-delay:-2.5s}
-@keyframes sobe{to{transform:translateY(-8px)}}
+.bf{animation:voa 6s ease-in-out infinite alternate}.bf.b2{animation-delay:-3s}.bf.b3{animation-delay:-1.5s}
+.asa{transform-box:fill-box;transform-origin:center;animation:bate .5s ease-in-out infinite alternate}
+.vl{animation:brilha 2.4s ease-in-out infinite alternate}.vl:nth-of-type(2n){animation-delay:-1.2s}
+@keyframes voa{to{transform:translate(10px,-12px)}}@keyframes bate{to{transform:scaleX(.45)}}@keyframes brilha{from{opacity:.25}to{opacity:1}}
 @media(max-width:760px){.hero .wrap{grid-template-columns:1fr;text-align:center}.cena{grid-row:1;max-width:300px}.hero .msg{margin-inline:auto}.festa,.cd,.ctas{justify-content:center}}
 </style>
 <header class="hero" id="topo">
   <div class="wrap">
     <div>
-      <span class="kicker">Lista de presentes · 1º aniversário</span>
+      <span class="kicker">🌸 Jardim Encantado · 1º aniversário</span>
+      <span class="script">Lista de presentes</span>
       <h1 id="titulo">Maria Rosa faz 1 aninho!</h1>
       <p class="msg" id="msg"></p>
       <div class="festa" id="festa"></div>
       <div class="cd" id="cd" hidden aria-label="Contagem regressiva para a festa"></div>
       <div class="ctas"><a class="btn" href="#presentes">Escolher um presente</a><button class="btn sec" id="share">Compartilhar a lista</button></div>
     </div>
-    <svg class="cena" viewBox="0 0 440 340" role="img" aria-label="Bolo de aniversário com vela de número 1, rosas e balões">
+    <svg class="cena" viewBox="0 0 440 340" role="img" aria-label="Jardim encantado com bolo de vela 1, flores, cogumelos e borboletas">
       <defs>
-        <radialGradient id="luz"><stop offset="0" stop-color="#fff6c8"/><stop offset=".5" stop-color="#ffc23d" stop-opacity=".45"/><stop offset="1" stop-color="#ffc23d" stop-opacity="0"/></radialGradient>
-        <linearGradient id="massa" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#fff8f2"/><stop offset="1" stop-color="#f5d9cb"/></linearGradient>
-        <g id="rosa"><circle r="20" fill="#e2557f"/><path d="M-10 -4 a11 11 0 0 1 20 0 a8 8 0 0 1 -14 6" fill="none" stroke="#b93a61" stroke-width="3" stroke-linecap="round"/><path d="M-4 2 a5 5 0 0 1 8 0" fill="none" stroke="#b93a61" stroke-width="3" stroke-linecap="round"/><path d="M-18 14 q-14 4 -18 16 q14 2 22 -10z" fill="#6fb38f"/></g>
-        <rect id="cf" width="8" height="4" rx="2"/>
+        <radialGradient id="luz"><stop offset="0" stop-color="#fff6c8"/><stop offset=".5" stop-color="#ffc94a" stop-opacity=".45"/><stop offset="1" stop-color="#ffc94a" stop-opacity="0"/></radialGradient>
+        <radialGradient id="vg"><stop offset="0" stop-color="#fff7b0"/><stop offset="1" stop-color="#fff7b0" stop-opacity="0"/></radialGradient>
+        <linearGradient id="massa" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#fffaf4"/><stop offset="1" stop-color="#f3dccf"/></linearGradient>
+        <linearGradient id="morro" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#9ed4a8"/><stop offset="1" stop-color="#5fae7d"/></linearGradient>
+        <g id="rosa"><circle r="16" fill="#e2557f"/><path d="M-8 -3 a9 9 0 0 1 16 0 a6 6 0 0 1 -11 5" fill="none" stroke="#b93a61" stroke-width="2.5" stroke-linecap="round"/><path d="M-3 2 a4 4 0 0 1 6 0" fill="none" stroke="#b93a61" stroke-width="2.5" stroke-linecap="round"/></g>
+        <g id="marg"><g fill="#fff"><ellipse rx="4" ry="9" transform="translate(0 -8)"/><ellipse rx="4" ry="9" transform="rotate(60) translate(0 -8)"/><ellipse rx="4" ry="9" transform="rotate(120) translate(0 -8)"/><ellipse rx="4" ry="9" transform="rotate(180) translate(0 -8)"/><ellipse rx="4" ry="9" transform="rotate(240) translate(0 -8)"/><ellipse rx="4" ry="9" transform="rotate(300) translate(0 -8)"/></g><circle r="5" fill="#ffc94a"/></g>
+        <g id="tul"><path d="M0 0 v34" stroke="#4f9673" stroke-width="3"/><path d="M0 22 q-12 -6 -14 -16 q10 2 14 12z" fill="#6fb38f"/><path d="M-9 -14 q0 16 9 16 q9 0 9 -16 l-5 5 -4 -7 -4 7z" fill="#b98ae6"/></g>
+        <g id="cog"><path d="M-5 0 h10 v18 h-10z" fill="#fff3e6"/><path d="M-20 2 a20 16 0 0 1 40 0z" fill="#e2557f"/><circle cx="-8" cy="-6" r="3" fill="#fff"/><circle cx="6" cy="-8" r="2.5" fill="#fff"/><circle cx="12" cy="-1" r="2" fill="#fff"/></g>
+        <g id="bf"><ellipse class="asa" cx="-8" cy="-4" rx="9" ry="11" fill="currentColor"/><ellipse class="asa" cx="8" cy="-4" rx="9" ry="11" fill="currentColor"/><ellipse class="asa" cx="-6" cy="8" rx="6" ry="7" fill="currentColor" opacity=".8"/><ellipse class="asa" cx="6" cy="8" rx="6" ry="7" fill="currentColor" opacity=".8"/><rect x="-1.5" y="-10" width="3" height="22" rx="1.5" fill="#35203f"/><path d="M-1 -10 q-5 -8 -8 -8 M1 -10 q5 -8 8 -8" stroke="#35203f" stroke-width="1.5" fill="none"/></g>
       </defs>
-      <g fill="#ffc23d"><use href="#cf" x="140" y="40" transform="rotate(25 140 40)"/><use href="#cf" x="300" y="30"/><use href="#cf" x="40" y="220" transform="rotate(-30 40 220)"/></g>
-      <g fill="#6fb38f"><use href="#cf" x="110" y="120"/><use href="#cf" x="330" y="190" transform="rotate(40 330 190)"/><use href="#cf" x="270" y="70" transform="rotate(-20 270 70)"/></g>
-      <g class="balao"><path d="M60 140 q6 50 -4 120" stroke="#c99aab" stroke-width="2" fill="none"/><ellipse cx="60" cy="104" rx="32" ry="38" fill="#ff9fb8"/><ellipse cx="49" cy="90" rx="8" ry="12" fill="#fff" opacity=".5"/></g>
-      <g class="balao b2"><path d="M384 130 q-6 60 4 130" stroke="#c99aab" stroke-width="2" fill="none"/><ellipse cx="384" cy="94" rx="30" ry="36" fill="#ffc23d"/><ellipse cx="374" cy="80" rx="7" ry="11" fill="#fff" opacity=".5"/></g>
-      <ellipse cx="220" cy="318" rx="160" ry="12" fill="#000" opacity=".08"/>
-      <ellipse cx="220" cy="306" rx="146" ry="16" fill="#f0dcd2"/>
-      <rect x="104" y="214" width="232" height="90" rx="16" fill="url(#massa)"/>
-      <path d="M104 232 q19 24 38 0 q19 24 38 0 q19 24 38 0 q19 24 38 0 q19 24 38 0 q19 24 42 0 v-4 a16 16 0 0 0 -16 -16 h-200 a16 16 0 0 0 -16 16z" fill="#ff8fae"/>
-      <g fill="#ffc23d"><circle cx="140" cy="276" r="4"/><circle cx="180" cy="286" r="4"/><circle cx="220" cy="274" r="4"/><circle cx="260" cy="286" r="4"/><circle cx="300" cy="276" r="4"/></g>
-      <use href="#rosa" x="122" y="300"/><use href="#rosa" x="318" y="298" transform="scale(-1 1) translate(-636 0)"/>
-      <circle cx="220" cy="96" r="36" fill="url(#luz)"/>
-      <path d="M220 86 c-10 11 -10 20 0 24 c10 -4 10 -13 0 -24z" fill="#ff9a2e"/><path d="M220 97 c-4 5 -4 9 0 11 c4 -2 4 -6 0 -11z" fill="#fff1b0"/>
-      <path d="M208 130 l16 -11 h11 v95 h-15 v-71 l-9 6z" fill="#6fb38f"/><path d="M224 119 h11 v95 h-4 v-91z" fill="#4f9673"/>
+      <g fill="url(#vg)"><circle class="vl" cx="60" cy="60" r="10"/><circle class="vl" cx="390" cy="50" r="8"/><circle class="vl" cx="120" cy="150" r="7"/><circle class="vl" cx="330" cy="140" r="9"/><circle class="vl" cx="250" cy="40" r="6"/><circle class="vl" cx="30" cy="170" r="7"/></g>
+      <g fill="#fff7b0"><circle class="vl" cx="60" cy="60" r="2"/><circle class="vl" cx="390" cy="50" r="2"/><circle class="vl" cx="120" cy="150" r="1.8"/><circle class="vl" cx="330" cy="140" r="2"/><circle class="vl" cx="250" cy="40" r="1.6"/><circle class="vl" cx="30" cy="170" r="1.8"/></g>
+      <ellipse cx="220" cy="330" rx="212" ry="14" fill="#000" opacity=".08"/>
+      <path d="M10 296 q20 -52 110 -48 q50 -24 100 -10 q60 -22 120 -2 q90 6 102 60 q-10 30 -60 36 h-312 q-52 -6 -60 -36z" fill="url(#morro)"/>
+      <path d="M26 312 q70 -26 190 -12 q120 -18 200 10 q-8 18 -46 22 h-300 q-36 -4 -44 -20z" fill="#4f9673"/>
+      <use href="#tul" x="44" y="238"/><use href="#tul" x="70" y="250" transform="scale(1.1) translate(-6 -22)"/><use href="#tul" x="392" y="236"/>
+      <use href="#cog" x="92" y="276"/><use href="#cog" x="356" y="272" transform="scale(.8) translate(89 68)"/>
+      <use href="#marg" x="30" y="300"/><use href="#marg" x="140" y="310"/><use href="#marg" x="300" y="312"/><use href="#marg" x="414" y="300"/><use href="#marg" x="200" y="326" transform="scale(.8) translate(50 82)"/>
+      <ellipse cx="220" cy="296" rx="96" ry="10" fill="#000" opacity=".1"/>
+      <rect x="126" y="268" width="188" height="26" rx="10" fill="#a8774f"/><ellipse cx="220" cy="268" rx="94" ry="10" fill="#c99a6e"/><ellipse cx="220" cy="268" rx="70" ry="6" fill="none" stroke="#a8774f" stroke-width="2"/>
+      <rect x="140" y="190" width="160" height="76" rx="14" fill="url(#massa)"/>
+      <path d="M140 206 q16 20 32 0 q16 20 32 0 q16 20 32 0 q16 20 32 0 q16 20 32 0 v-4 a14 14 0 0 0 -14 -14 h-132 a14 14 0 0 0 -14 14z" fill="#c9a5f0"/>
+      <path d="M150 240 q20 -12 40 0 t40 0 t40 0 t20 0" stroke="#6fb38f" stroke-width="3" fill="none"/>
+      <use href="#rosa" x="170" y="244" transform="scale(.6) translate(113 163)"/><use href="#rosa" x="250" y="244" transform="scale(.6) translate(167 163)"/>
+      <use href="#marg" x="220" y="246" transform="scale(.7) translate(94 105)"/>
+      <circle cx="220" cy="80" r="34" fill="url(#luz)"/>
+      <path d="M220 70 c-10 11 -10 20 0 24 c10 -4 10 -13 0 -24z" fill="#ff9a2e"/><path d="M220 81 c-4 5 -4 9 0 11 c4 -2 4 -6 0 -11z" fill="#fff1b0"/>
+      <path d="M208 114 l16 -11 h11 v87 h-15 v-63 l-9 6z" fill="#e2557f"/><path d="M224 103 h11 v87 h-4 v-83z" fill="#b93a61"/>
+      <g class="bf" style="color:#b98ae6"><use href="#bf" x="80" y="110"/></g>
+      <g class="bf b2" style="color:#ff8fb3"><use href="#bf" x="360" y="96" transform="scale(.85) translate(64 17)"/></g>
+      <g class="bf b3" style="color:#ffc94a"><use href="#bf" x="300" y="200" transform="scale(.7) translate(129 86)"/></g>
     </svg>
   </div>
 </header>
@@ -119,7 +137,7 @@ button{cursor:pointer}
 .como{padding-block:clamp(28px,4vw,48px)}
 .passos3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;list-style:none;margin:0;padding:0;counter-reset:p}
 .passos3 li{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-items:start}
-.passos3 li::before{counter-increment:p;content:counter(p);grid-row:span 2;width:40px;height:40px;border-radius:12px;background:var(--rosa2);color:var(--rosa);display:grid;place-items:center;font:700 20px Fredoka,sans-serif}
+.passos3 li::before{counter-increment:p;content:counter(p);grid-row:span 2;width:40px;height:40px;border-radius:50%;background:var(--rosa2);color:var(--lilas);display:grid;place-items:center;font:700 20px Fredoka,sans-serif}
 .passos3 b{font-size:17px}
 .passos3 span{color:var(--soft);font-size:15px}
 .seguro{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:14px;color:var(--folha);font-weight:700;font-size:14px}
@@ -147,7 +165,8 @@ button{cursor:pointer}
 .grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:18px}
 .prod{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--sh);transition:transform .2s}
 .prod:hover{transform:translateY(-3px)}
-.prod .img{position:relative;aspect-ratio:5/4;display:grid;place-items:center}
+.prod .img{position:relative;aspect-ratio:5/4;display:grid;place-items:center;overflow:hidden}
+.prod .img::after{content:"";position:absolute;left:-10px;right:-10px;bottom:-18px;height:44px;border-radius:50% 50% 0 0;background:rgba(79,150,115,.16)}
 .prod .img svg{width:52%;height:auto;filter:drop-shadow(0 8px 10px rgba(80,30,40,.15))}
 .tag{position:absolute;top:12px;left:12px;background:var(--card);color:var(--ink);font-size:13px;font-weight:800;padding:4px 10px;border-radius:999px}
 .noCar{position:absolute;top:12px;right:12px;background:var(--folha);color:#fff;font-size:13px;font-weight:800;padding:4px 10px;border-radius:999px}
@@ -165,7 +184,7 @@ button{cursor:pointer}
 </style>
 <main class="vit wrap" id="presentes">
   <div class="vitHead">
-    <div><h2>Escolha um presente</h2><p>Os valores são de referência em lojas online. Presentes maiores aceitam cotas.</p></div>
+    <div><h2>🌷 Escolha um presente</h2><p>Os valores são de referência em lojas online. Presentes maiores aceitam cotas.</p></div>
     <div class="filtros" role="group" aria-label="Filtrar presentes">
       <div id="cats" style="display:flex;flex-wrap:wrap;gap:8px"></div>
       <label class="sr" for="ordem">Ordenar</label>
@@ -186,19 +205,20 @@ summary::after{content:"+";font:600 22px Fredoka,sans-serif;color:var(--rosa);li
 details[open] summary::after{content:"–"}
 details p{margin:0;padding:0 18px 16px;color:var(--soft)}
 footer{text-align:center;color:var(--soft);padding:0 16px 110px;font-size:14px}
+.flores{font-size:22px;letter-spacing:6px;margin-bottom:8px}
 </style>
 <section class="duv wrap" id="duvidas" aria-labelledby="duvT">
-  <h2 id="duvT">Dúvidas</h2>
+  <h2 id="duvT">🍄 Dúvidas</h2>
   <details><summary>Para onde vai o dinheiro?</summary><p id="faqRec">Direto para a conta da família, por PIX. No app do seu banco aparece o nome de quem recebe antes de você confirmar.</p></details>
   <details><summary>O que é uma cota?</summary><p>Os presentes maiores podem ser divididos: você paga só uma parte e outros convidados completam o resto.</p></details>
   <details><summary>Posso dar outro valor?</summary><p>Pode, sim! Use o card "Valor livre" no fim da lista e digite quanto quiser.</p></details>
   <details><summary>O QR code não abriu. E agora?</summary><p>Use o botão "Copiar PIX copia e cola" e cole no app do banco, em PIX → Pix Copia e Cola. Se preferir, copie só a chave PIX e digite o valor.</p></details>
   <details><summary>Preciso levar presente na festa?</summary><p>Não precisa — sua presença já é o melhor presente. A lista é só para quem quiser presentear.</p></details>
 </section>
-<footer>Feito com carinho para o primeiro aniversário da Maria Rosa 💗</footer>
+<footer><div class="flores" aria-hidden="true">🌸 🦋 🌼 🍄 🌷 🦋 🌸</div>Feito com carinho para o Jardim Encantado da Maria Rosa</footer>
 
 <style>
-.barra{position:fixed;left:12px;right:12px;bottom:12px;z-index:15;display:none;align-items:center;justify-content:space-between;gap:12px;background:var(--ink);color:var(--bg);border-radius:18px;padding:10px 10px 10px 18px;box-shadow:0 14px 30px -10px rgba(0,0,0,.4)}
+.barra{position:fixed;left:12px;right:12px;bottom:12px;z-index:15;display:none;align-items:center;justify-content:space-between;gap:12px;background:light-dark(#3b2350,#f1e6f8);color:var(--bg);border-radius:18px;padding:10px 10px 10px 18px;box-shadow:0 14px 30px -10px rgba(0,0,0,.4)}
 .barra.on{display:flex}
 .barra b{font-family:Fredoka,sans-serif;font-size:20px;font-weight:600}
 .barra small{display:block;opacity:.75;font-size:13px}
@@ -270,7 +290,7 @@ label.f input,label.f textarea{font-size:16px;font-weight:400;border:1.5px solid
 /* ================= CONFIGURE AQUI ================= */
 const CONFIG = {
   bebe: "Maria Rosa",
-  mensagem: "A Maria Rosa está completando seu primeiro ano! Se quiser presenteá-la, escolha um mimo da lista: o valor chega por PIX e a família compra o presente.",
+  mensagem: "Nossa florzinha completa seu primeiro ano num jardim encantado! Se quiser presenteá-la, escolha um mimo da lista: o valor chega por PIX e a família compra o presente.",
   dataFesta: "",              // ex.: "2026-12-20T15:00" — liga a contagem regressiva
   local: "",                  // ex.: "Salão do Condomínio, Rio de Janeiro"
   chavePix: "+5527997209859", // TESTE: chave do Luiz — trocar pela chave da Thays
@@ -442,7 +462,7 @@ function gaveta(){
   } else {
     steps(2); $('gTitulo').textContent = 'Obrigado!';
     const txt = mensagem();
-    b.innerHTML = `<div class="obrigado"><div class="big">🎉</div><h3>Obrigado pelo carinho!</h3>
+    b.innerHTML = `<div class="obrigado"><div class="big">🦋</div><h3>Obrigado pelo carinho!</h3>
       <p>Avise a família que o presente foi enviado — é só copiar a mensagem abaixo${CONFIG.whatsapp?' ou mandar direto pelo WhatsApp':''}.</p>
       <div class="resumo" id="resumoTxt"></div></div>`;
     $('resumoTxt').textContent = txt;
@@ -454,7 +474,7 @@ function gaveta(){
 function mensagem(){
   const s = ultimo || {};
   const lista = s.linhas.map(l => `• ${l.nome}${l.q>1?` (x${l.q})`:''} — ${brl(l.v)}`).join('\n');
-  return `Oi! ${s.quem?`Aqui é ${s.quem}. `:''}Mandei pelo PIX um presente para a ${CONFIG.bebe} 🎂\n${lista}\nTotal: ${brl(s.total)}${s.recado?`\n\nRecado: ${s.recado}`:''}`;
+  return `Oi! ${s.quem?`Aqui é ${s.quem}. `:''}Mandei pelo PIX um presente para a ${CONFIG.bebe} 🌸\n${lista}\nTotal: ${brl(s.total)}${s.recado?`\n\nRecado: ${s.recado}`:''}`;
 }
 async function copiar(t, ok){
   try { await navigator.clipboard.writeText(t); $('ok').textContent = ok; }
@@ -504,7 +524,7 @@ $('gaveta').addEventListener('click', async e => {
   else if (t.id === 'verLista'){ fechar(); location.hash = '#presentes'; }
   else if (t.id === 'irPagar'){ etapa = 'pag'; gaveta(); }
   else if (t.id === 'voltar'){ guarda(); etapa = 'rev'; gaveta(); }
-  else if (t.id === 'copiar'){ copiar(pix(total()), 'Código copiado! Agora cole no app do banco 💗'); }
+  else if (t.id === 'copiar'){ copiar(pix(total()), 'Código copiado! Agora cole no app do banco 🌸'); }
   else if (t.id === 'paguei'){ guarda(); ultimo = {...ultimo, linhas: linhas(), total: total()}; car = {}; livre = 0; etapa = 'fim'; tudo(); }
   else if (t.id === 'copMsg'){ copiar(mensagem(), 'Mensagem copiada!'); }
   else if (t.id === 'novo'){ etapa = 'rev'; fechar(); location.hash = '#presentes'; }
